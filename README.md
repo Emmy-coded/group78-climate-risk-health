@@ -5,16 +5,18 @@
 **Submission Deadline:** Monday, December 7, 2026 (11:59 PM)
 
 ## Overview
-Binary classification model predicting climate-sensitive mortality (`is_climate_sensitive`) across 3,146 training records and 1,030 test records.
+Binary classification model predicting climate-sensitive mortality (`is_climate_sensitive`) using 3,146 labeled records spanning 39 locations (2007–2022). Per instructor guidance, this project uses only the labeled training dataset (`climate_train.csv`) to build internal train, validation, and holdout test splits.
 
-## Key Technical Note
-Train (39 locations) and Test (11 locations) share only 1 overlapping location. All model validation must use `GroupKFold` grouped by `location` rather than random splits.
+## Key Technical Note (Validation Strategy)
+Records are clustered across 39 geographic locations. To prevent spatial data leakage and ensure the model generalizes to unseen communities, do **not** use random splits:
+- Hold out ~20% of locations as an unseen local test set using `GroupShuffleSplit` (grouped by `location`).
+- Perform model selection and hyperparameter tuning on the remaining 80% using 5-fold `GroupKFold` (grouped by `location`).
 
 ## Folder Structure
-- `data/` — `climate_train.csv`, `climate_test.csv`, and data dictionaries
+- `data/` — `climate_train.csv`, `data_dictionary.csv`, and `downloaded_climate_features_data_dictionary.csv`
 - `notebooks/` — Numbered EDA, feature engineering, and modeling notebooks
-- `outputs/` — Exported charts (PNG) and test prediction files
-- `deliverables/` — Report section, slides, and active-member cover page
+- `outputs/` — Exported charts (PNG) and model evaluation summaries
+- `deliverables/` — Project report, presentation slides, and active-member cover page
 
 ## Rules
 1. Upload work via a Pull Request (do not overwrite `main` directly).
