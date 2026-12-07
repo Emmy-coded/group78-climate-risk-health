@@ -1,24 +1,26 @@
-# Group 78 Capstone — Climate Risk & Health Prediction
+# Climate Risk and Health Prediction
 
-**Cohort:** Data Science & ML — Cohort 1 (The Incubator Hub)  
-**Group Leader:** Adedeji Emmanuel Ayodeji  
-**Submission Deadline:** Monday, December 7, 2026 (11:59 PM)
+The Incubator Hub | Cohort 1 | Group 78
 
-## Overview
-Binary classification model predicting climate-sensitive mortality (`is_climate_sensitive`) using 3,146 labeled records spanning 39 locations (2007–2022). Per instructor guidance, this project uses only the labeled training dataset (`climate_train.csv`) to build internal train, validation, and holdout test splits.
+**AI-assisted project materials.** Not independently authored; the institution prohibits AI-generated assessed submissions.
 
-## Key Technical Note (Validation Strategy)
-Records are clustered across 39 geographic locations. To prevent spatial data leakage and ensure the model generalizes to unseen communities, do **not** use random splits:
-- Hold out ~20% of locations as an unseen local test set using `GroupShuffleSplit` (grouped by `location`).
-- Perform model selection and hyperparameter tuning on the remaining 80% using 5-fold `GroupKFold` (grouped by `location`).
+## Objective
+Classify whether recorded deaths are climate-sensitive; evaluate generalization to unseen locations.
 
-## Folder Structure
-- `data/` — `climate_train.csv`, `data_dictionary.csv`, and `downloaded_climate_features_data_dictionary.csv`
-- `notebooks/` — Numbered EDA, feature engineering, and modeling notebooks
-- `outputs/` — Exported charts (PNG) and model evaluation summaries
-- `deliverables/` — Project report, presentation slides, and active-member cover page
+## Reproduce
+Place the supplied `climate_train.csv` in `data/`. Install `requirements.txt` in a clean environment. Open the notebooks in order or run `python run_project.py --track climate` from this directory. The notebooks include all core source code; the saved output tables and charts are from the executed pipeline (seed 42).
 
-## Rules
-1. Upload work via a Pull Request (do not overwrite `main` directly).
-2. All code and writing must be 100% original (no plagiarism or AI-generated copy-paste).
-3. Only active contributors with completed tasks will be listed on the cover page.
+## Validation
+GroupShuffleSplit holds out 8 of 39 locations; five-fold GroupKFold uses the remaining 31 locations. The holdout contains 453 observations. Zero development/test group overlap.
+
+## Final results
+LightGBM (raw); roc_auc 0.8120 | log_loss 0.4844 | f1 0.7919 | precision 0.7893 | recall 0.7946 | accuracy 0.7263.
+
+## Limitations
+Small and uneven location groups; age zero may represent infancy; climate measurement units must be checked against documentation. External environmental measurements were not supplied. Date-at-death restricts prospective use. Fixed model settings; no exhaustive hyperparameter search. 
+
+## Contents
+- `notebooks/`: EDA and modeling notebooks
+- `outputs/`: verified tables, charts and execution log
+- `deliverables/`: AI-assisted report and presentation for review
+- `data/`: data dictionary, original training CSV not redistributed
