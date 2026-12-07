@@ -1,0 +1,6 @@
+fold,training_rows,validation_rows,training_groups,validation_groups,overlap
+1,2155,538,24,7,0
+2,2148,545,25,6,0
+3,2151,542,25,6,0
+4,2157,536,25,6,0
+5,2161,532,25,6,0

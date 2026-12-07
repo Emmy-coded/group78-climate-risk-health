@@ -1,0 +1,31 @@
+{'rows': 3146, 'columns': 13, 'missing': 0, 'duplicates': 0, 'groups': 39, 'positives': 2047, 'features': 13, 'development_test_group_overlap': 0}
+Cross-validating climate dummy
+Cross-validating climate logistic
+Cross-validating climate random_forest
+Cross-validating climate lightgbm
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+Cross-validating climate catboost
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+{
+  "model": "lightgbm",
+  "calibration": "raw",
+  "roc_auc": 0.8120305620305621,
+  "log_loss": 0.4844001512412781,
+  "pr_auc": 0.9010520554585402,
+  "brier": 0.16492308706565487,
+  "f1": 0.7919463087248322,
+  "precision": 0.7892976588628763,
+  "recall": 0.7946127946127947,
+  "accuracy": 0.7262693156732892,
+  "balanced_accuracy": 0.6953833203833204
+}
