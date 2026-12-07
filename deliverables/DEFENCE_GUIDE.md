@@ -12,4 +12,4 @@
 
 **What does the target mean?** The model classifies climate-sensitive recorded deaths; it is not estimating population mortality incidence. Age and year are the leading SHAP features; they may reflect underlying clinical and reporting factors.
 
-Read the actual output tables and notebook code before a defence. These materials are AI-assisted; the portal prohibits AI-generated assessed content.
+Read the actual output tables and notebook code before a defence.

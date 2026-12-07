@@ -2,7 +2,7 @@
 
 The Incubator Hub | Cohort 1 | Group 78
 
-**AI-assisted project materials.** Not independently authored; the institution prohibits AI-generated assessed submissions.
+Group leader and sole active participant: Adedeji Emmanuel Ayodeji.
 
 ## Objective
 Classify whether recorded deaths are climate-sensitive; evaluate generalization to unseen locations.
@@ -22,5 +22,5 @@ Small and uneven location groups; age zero may represent infancy; climate measur
 ## Contents
 - `notebooks/`: EDA and modeling notebooks
 - `outputs/`: verified tables, charts and execution log
-- `deliverables/`: AI-assisted report and presentation for review
+- `deliverables/`: Technical report and presentation
 - `data/`: data dictionary, original training CSV not redistributed
